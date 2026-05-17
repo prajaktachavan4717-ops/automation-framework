@@ -1,0 +1,27 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Automation Framework Suite" verbose="1" parallel="tests" thread-count="2">
+
+    <listeners>
+        <listener class-name="org.testng.reporters.SuiteHTMLReporter"/>
+    </listeners>
+
+    <!-- ── UI Regression ─────────────────────────────────────── -->
+    <test name="UI Tests" preserve-order="true">
+        <classes>
+            <class name="com.automation.runners.UITestRunner"/>
+        </classes>
+    </test>
+
+    <!-- ── API Regression ────────────────────────────────────── -->
+    <test name="API Tests" preserve-order="true">
+        <classes>
+            <class name="com.automation.runners.ApiTestRunner"/>
+        </classes>
+         <test name="KeycloakTests">
+        <classes>
+            <class name="com.automation.runners.KeycloakTestRunner"/>
+        </classes>
+    </test>
+    </test>
+
+</suite>
